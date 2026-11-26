@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe3ec">
+<title>Get well soon, Noor 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --pink:#ff7aa2; --pink2:#ffc2d6; --cream:#fff6ee; --ink:#7a3a52; --soft:#ffeaf1; --blue:#6ec5ff; --mint:#bdf0d4; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:linear-gradient(180deg,#ffe3ec 0%,#fff0e4 55%,#fff6ee 100%); color:var(--ink); font-family:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif; min-height:100%; }
+  body::before { content:''; position:fixed; inset:0; background:radial-gradient(circle at 15% 10%,rgba(255,255,255,.7),transparent 40%),radial-gradient(circle at 90% 30%,rgba(255,194,214,.5),transparent 45%); pointer-events:none; }
+  main { position:relative; width:min(94vw,520px); margin:0 auto; padding:max(18px,env(safe-area-inset-top)) 0 60px; }
+  h1 { font:700 clamp(40px,11vw,54px)/1.1 'Caveat',cursive; margin:6px 0 0; text-align:center; }
+  .sub { text-align:center; font-weight:700; opacity:.75; margin:2px 0 6px; }
+  .card { background:rgba(255,255,255,.82); border-radius:26px; padding:18px 18px 20px; margin:16px 0; box-shadow:0 10px 26px rgba(255,122,162,.18); backdrop-filter:blur(4px); }
+  .card h2 { margin:0 0 4px; font:800 19px 'Nunito',sans-serif; display:flex; align-items:center; gap:8px; }
+  .card p.note { margin:0 0 12px; font-size:14px; opacity:.7; }
+  /* cat */
+  #cat { display:block; width:min(70vw,260px); margin:4px auto 0; overflow:visible; }
+  .zzz { font:700 22px 'Caveat',cursive; fill:var(--pink); opacity:0; animation:z 3.6s infinite; } .zzz:nth-of-type(2){animation-delay:1.2s} .zzz:nth-of-type(3){animation-delay:2.4s}
+  @keyframes z { 0%{opacity:0;transform:translate(0,6px)} 30%{opacity:1} 100%{opacity:0;transform:translate(14px,-26px)} }
+  #catbody { animation:breath 4s ease-in-out infinite; transform-origin:50% 100%; } @keyframes breath { 50%{transform:scale(1.015,1.04)} }
+  /* water */
+  .water { display:flex; align-items:center; gap:16px; }
+  #glass { width:120px; flex:none; filter:drop-shadow(0 8px 10px rgba(110,197,255,.3)); }
+  .wcount { flex:1; text-align:center; } .wcount b { font:700 52px 'Caveat',cursive; color:#3da6ee; } .wcount small { display:block; font-weight:700; opacity:.7; }
+  .btns { display:flex; gap:10px; margin-top:10px; justify-content:center; flex-wrap:wrap; }
+  button { font:800 16px 'Nunito',sans-serif; border:0; border-radius:999px; padding:12px 22px; cursor:pointer; color:#fff; background:var(--pink); box-shadow:0 6px 14px rgba(255,122,162,.35); transition:transform .12s; }
+  button:active { transform:scale(.95); } button.alt { background:#fff; color:var(--ink); box-shadow:0 4px 10px rgba(122,58,82,.12); } button.blue { background:#4fb4f6; box-shadow:0 6px 14px rgba(79,180,246,.4); }
+  /* checklist */
+  .list { display:grid; gap:9px; }
+  .item { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:18px; background:var(--soft); font-weight:700; cursor:pointer; user-select:none; transition:background .2s,transform .12s; }
+  .item:active { transform:scale(.98); } .item .box { width:26px; height:26px; border-radius:50%; border:3px solid var(--pink2); display:grid; place-items:center; flex:none; color:#fff; font-size:15px; transition:all .2s; }
+  .item.done { background:var(--mint); } .item.done .box { background:#4cc38a; border-color:#4cc38a; } .item.done span.t { text-decoration:line-through; opacity:.6; }
+  /* timer */
+  #timer { text-align:center; font:700 54px 'Caveat',cursive; margin:0; } #timerNote { text-align:center; font-size:14px; opacity:.7; margin:0 0 4px; }
+  /* breathing */
+  .breathwrap { display:grid; place-items:center; height:190px; }
+  #bubble { width:90px; height:90px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,var(--pink2) 60%,var(--pink)); box-shadow:0 0 40px rgba(255,122,162,.5); display:grid; place-items:center; font:800 15px 'Nunito',sans-serif; color:#fff; animation:none; }
+  #bubble.on { animation:br 10s ease-in-out infinite; } @keyframes br { 0%,100%{transform:scale(.75)} 40%,50%{transform:scale(1.6)} }
+  /* cards */
+  #msg { min-height:92px; display:grid; place-items:center; text-align:center; font:700 28px/1.2 'Caveat',cursive; padding:10px 6px; }
+  .toast { position:fixed; left:50%; bottom:max(24px,env(safe-area-inset-bottom)); transform:translate(-50%,40px); opacity:0; background:#fff; padding:12px 20px; border-radius:999px; font-weight:800; box-shadow:0 10px 26px rgba(122,58,82,.25); transition:all .4s; z-index:20; max-width:90vw; text-align:center; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  .safe { font-size:13px; line-height:1.5; opacity:.75; background:rgba(255,255,255,.6); border-radius:18px; padding:12px 16px; }
+  .foot { text-align:center; font:700 24px 'Caveat',cursive; margin-top:18px; }
+  #fx { position:fixed; inset:0; pointer-events:none; z-index:15; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+  <h1>Get well soon, Noor 🌸</h1>
+  <div class="sub">a tiny corner to take care of you today</div>
+
+  <svg id="cat" viewBox="0 0 260 170" aria-hidden="true">
+    <ellipse cx="130" cy="158" rx="105" ry="8" fill="rgba(122,58,82,.12)"/>
+    <g id="catbody">
+      <path d="M40 150 Q30 95 80 82 Q130 60 180 82 Q232 96 222 150 Z" fill="#f9cdb0"/>
+      <path d="M62 84 L58 54 L88 72 Z" fill="#f9cdb0"/><path d="M198 84 L202 54 L172 72 Z" fill="#f9cdb0"/>
+      <path d="M65 78 L64 62 L80 72 Z" fill="#ffa9b8"/><path d="M195 78 L196 62 L180 72 Z" fill="#ffa9b8"/>
+      <circle cx="104" cy="96" r="4" fill="none"/>
+      <path d="M96 96 q8 7 16 0" stroke="#6b4636" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M148 96 q8 7 16 0" stroke="#6b4636" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M124 106 q6 5 12 0" stroke="#6b4636" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="86" cy="108" rx="11" ry="7" fill="#ff7aa2" opacity=".55"/><ellipse cx="174" cy="108" rx="11" ry="7" fill="#ff7aa2" opacity=".55"/>
+      <path d="M26 154 Q22 118 70 118 Q130 106 190 118 Q238 120 234 154 Z" fill="#ffb3cc"/>
+      <path d="M26 154 Q22 118 70 118 Q130 106 190 118 Q238 120 234 154" fill="none" stroke="#ff8fb4" stroke-width="3"/>
+      <g fill="#fff" opacity=".7"><circle cx="70" cy="136" r="5"/><circle cx="110" cy="130" r="5"/><circle cx="152" cy="136" r="5"/><circle cx="192" cy="130" r="5"/></g>
+    </g>
+    <text class="zzz" x="190" y="60">z</text><text class="zzz" x="200" y="48">Z</text><text class="zzz" x="212" y="34">z</text>
+  </svg>
+
+  <section class="card">
+    <h2>💧 Water</h2>
+    <p class="note">Little sips all day count. Tap the glass every time you drink.</p>
+    <div class="water">
+      <svg id="glass" viewBox="0 0 120 160">
+        <defs><clipPath id="clip"><path d="M18 14 H102 L94 146 Q93 154 85 154 H35 Q27 154 26 146 Z"/></clipPath></defs>
+        <g clip-path="url(#clip)"><rect width="120" height="160" fill="#eaf6ff"/>
+          <g id="wave"><path id="wpath" fill="#6ec5ff" d=""/></g></g>
+        <path d="M18 14 H102 L94 146 Q93 154 85 154 H35 Q27 154 26 146 Z" fill="none" stroke="#a9d9fb" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <div class="wcount"><b id="wn">0</b><small>of <span id="goal">8</span> glasses</small></div>
+    </div>
+    <div class="btns"><button class="blue" id="addW">+ I drank some</button><button class="alt" id="subW">– undo</button></div>
+  </section>
+
+  <section class="card">
+    <h2>🌷 Today's little checklist</h2>
+    <p class="note">No pressure. Do what you can.</p>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>⏰ Sip timer</h2>
+    <p class="note">Keep this page open and I'll nudge you to drink.</p>
+    <p id="timer">45:00</p><p id="timerNote">tap start when you put your phone down</p>
+    <div class="btns"><button id="tStart">Start</button><button class="alt" id="tReset">Reset</button></div>
+  </section>
+
+  <section class="card">
+    <h2>🫧 Cozy breathing</h2>
+    <p class="note">Slow in through the nose, slow out. Follow the bubble.</p>
+    <div class="breathwrap"><div id="bubble">tap me</div></div>
+  </section>
+
+  <section class="card">
+    <h2>💌 A little something for you</h2>
+    <div id="msg">tap the button 🌸</div>
+    <div class="btns"><button id="nextMsg">Open one</button></div>
+  </section>
+
+  <p class="safe">🩺 Take any medicine exactly as your doctor or pharmacist says. Please get medical help if you have trouble breathing, chest pain, a fever that is very high or won't go down, can't keep fluids down, or feel much worse. Your health comes first.</p>
+  <div class="foot">Rest, little flower. I'm right here. 🌸</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const today = new Date().toISOString().slice(0, 10);
+function load() { try { const d = JSON.parse(localStorage.getItem('noor-care') || '{}'); return d.day === today ? d : { day: today, water: 0, checks: {} }; } catch (_) { return { day: today, water: 0, checks: {} }; } }
+function save() { try { localStorage.setItem('noor-care', JSON.stringify(S)); } catch (_) {} }
+const S = load(); const GOAL = 8; $('#goal').textContent = GOAL;
+
+/* sounds + hearts */
+let ac = null; function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {} } if (ac && ac.state === 'suspended') ac.resume(); return ac; }
+function blip(f1, f2, dur = 0.14, vol = 0.07) { const c = audio(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur * .8); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .02); }
+function chime() { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, f * 1.002, 0.5, 0.06), i * 110)); }
+const fx = $('#fx'), g = fx.getContext('2d'); let parts = [];
+function size() { fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio; g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); } addEventListener('resize', size); size();
+function hearts(x, y, n = 10, em = '💗') { for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * 3, vy: -1.5 - Math.random() * 3, life: 0, em: Math.random() < .25 ? '🌸' : em, s: 16 + Math.random() * 14 }); }
+(function loop() { g.clearRect(0, 0, innerWidth, innerHeight); for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.life++; g.globalAlpha = Math.max(0, 1 - p.life / 90); g.font = p.s + 'px serif'; g.fillText(p.em, p.x, p.y); if (p.life > 90) parts.splice(i, 1); } g.globalAlpha = 1; requestAnimationFrame(loop); })();
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 3200); }
+
+/* water glass with a gentle wave */
+let level = 0, tt = 0; const wp = $('#wpath');
+function drawWave() { tt += 0.04; const target = 150 - (S.water / GOAL) * 128; level += (target - level) * 0.06; let d = 'M0 ' + level; for (let x = 0; x <= 120; x += 4) d += ' L' + x + ' ' + (level + Math.sin(x / 12 + tt) * 3); d += ' L120 160 L0 160 Z'; wp.setAttribute('d', d); requestAnimationFrame(drawWave); }
+level = 150; drawWave();
+function renderWater() { $('#wn').textContent = S.water; }
+$('#addW').addEventListener('click', (e) => { audio(); S.water++; save(); renderWater(); blip(300, 600); hearts(e.clientX, e.clientY, 6, '💧'); if (S.water === GOAL) { chime(); hearts(innerWidth / 2, innerHeight / 2, 30); toast('You did it! Proud of you 💙'); } else if (S.water < GOAL) toast(['Good job, sip by sip 💧', 'Hydration hero 💙', 'Nice! Your body says thank you', 'Another one! 🌸'][S.water % 4]); });
+$('#subW').addEventListener('click', () => { if (S.water > 0) { S.water--; save(); renderWater(); } });
+renderWater();
+
+/* checklist */
+const ITEMS = [['Sip some water or warm tea', '🍵'], ['Eat something light and warm (soup counts!)', '🍲'], ['Take a nap or just lie down', '😴'], ['Cozy blanket + warm socks', '🧦'], ['Take medicine as directed', '💊'], ['Let someone know how you feel', '💬']];
+const list = $('#list');
+ITEMS.forEach(([t, e], i) => { const d = document.createElement('div'); d.className = 'item' + (S.checks[i] ? ' done' : ''); d.innerHTML = '<div class="box">✓</div><span>' + e + '</span><span class="t">' + t + '</span>';
+  d.addEventListener('click', (ev) => { audio(); S.checks[i] = !S.checks[i]; d.classList.toggle('done', !!S.checks[i]); save(); if (S.checks[i]) { blip(500, 800, .12); hearts(ev.clientX, ev.clientY, 5); } if (ITEMS.every((_, k) => S.checks[k])) { chime(); hearts(innerWidth / 2, innerHeight / 2, 24); toast('All done. Now rest, you earned it 🌸'); } });
+  list.appendChild(d); });
+
+/* sip timer */
+let secs = 45 * 60, iv = null; const tEl = $('#timer');
+const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+function tick() { secs--; tEl.textContent = fmt(Math.max(secs, 0)); if (secs <= 0) { clearInterval(iv); iv = null; chime(); toast('Time for a sip, love 💧'); hearts(innerWidth / 2, innerHeight / 2, 18, '💧'); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); $('#tStart').textContent = 'Start'; secs = 45 * 60; tEl.textContent = fmt(secs); $('#timerNote').textContent = 'tap start for the next reminder'; } }
+$('#tStart').addEventListener('click', () => { audio(); if (iv) { clearInterval(iv); iv = null; $('#tStart').textContent = 'Resume'; } else { iv = setInterval(tick, 1000); $('#tStart').textContent = 'Pause'; $('#timerNote').textContent = 'I will remind you when it hits zero'; } });
+$('#tReset').addEventListener('click', () => { clearInterval(iv); iv = null; secs = 45 * 60; tEl.textContent = fmt(secs); $('#tStart').textContent = 'Start'; });
+
+/* breathing */
+const bub = $('#bubble'); let phaseIv = null;
+bub.addEventListener('click', () => { audio(); const on = bub.classList.toggle('on'); clearInterval(phaseIv); if (!on) { bub.textContent = 'tap me'; return; }
+  const run = () => { bub.textContent = 'in…'; setTimeout(() => (bub.textContent = 'hold'), 4000); setTimeout(() => (bub.textContent = 'out…'), 5000); }; run(); phaseIv = setInterval(run, 10000); });
+
+/* sweet cards */
+const MSGS = ['Resting is not lazy. It is how you heal 🌸', 'I wish I could carry your cold for you.', 'You are allowed to do nothing today.', 'Drink some water, my love 💧', 'Even your sneezes are cute. Do not tell anyone I said that.', 'You make everything feel warmer, even when you feel awful.', 'Be gentle with yourself today.', 'You are strong, and you are also allowed to be tired.', 'Sending you the biggest, softest hug 🫂', 'Get well soon. I miss your full energy (but I love you at 10% too).', 'You are not alone in this. I am right here.', 'A tiny cat is guarding your blanket right now 🐱'];
+let mi = -1; $('#nextMsg').addEventListener('click', (e) => { audio(); let n; do { n = (Math.random() * MSGS.length) | 0; } while (n === mi); mi = n; $('#msg').textContent = MSGS[n]; blip(600, 900, .16); hearts(e.clientX, e.clientY, 8); $('#nextMsg').textContent = 'Another one'; });
+</script>
+</body>
+</html>
